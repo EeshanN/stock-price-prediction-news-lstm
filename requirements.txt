@@ -1,0 +1,16 @@
+pandas==3.1.2
+numpy==2.4.6
+matplotlib==3.11.2
+seaborn==0.13.2
+pmdarima==2.1.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+prophet==1.5.0
+contractions==0.1.73
+nltk==3.10.4
+hyperopt==0.3.0
+tensorflow==2.22.0
+yfinance==1.8.0
+kagglehub==1.0.3
+nbconvert==7.17.2
+ipykernel==7.4.0
