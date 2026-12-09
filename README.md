@@ -1,6 +1,6 @@
-# Reliance Industries (`RELIANCE.NS`) Stock Price Prediction
+# Reliance Stock Price Prediction using Textual Analysis, Classical Forecasting Techniques and LSTMs
 
-This repository contains a modernized, runnable version of `notebooks/Stock Price Prediction.ipynb` (originally written in 2021), which explores **numerical time-series forecasting** and **news-headline-driven movement/price prediction** for **Reliance Industries Limited (`RELIANCE.NS`)**.
+This repository contains a more neatly organized codebase of the project I did as part of an NLP Research Internship I did in Summer 2021 in Delhi Techonological Universitywhich explores **numerical time-series forecasting** and **news-headline-driven movement/price prediction** for **Reliance Industries Limited (`RELIANCE.NS`)**.
 
 ---
 
@@ -30,7 +30,7 @@ This repository contains a modernized, runnable version of `notebooks/Stock Pric
 
 ## What the Code Does
 
-The iPython notebook does the Stoch price Prediction and Textual Analysis across five stages:
+The iPython notebook performs the Stock price Prediction and Textual Analysis across five stages:
 
 ### 1. Numerical Analysis & Monte Carlo Simulation (GBM)
 - Loads historical `RELIANCE.NS` daily OHLCV prices (`2001-01-01` to `2020-12-31`, `data/raw/RELIANCE.NS.csv`) and January 2021 actuals (`data/raw/jan_rel.csv`).
@@ -101,14 +101,3 @@ python scripts/download_data.py
 ```
 
 ---
-
-## Summary of Compatibility & Bug Fixes Applied
-
-To make the original 2021 notebook execute cleanly top-to-bottom on Python 3.11 without changing its core logic:
-1. **Updated deprecated imports/APIs:** Migrated `fbprophet` to `prophet`, replaced deprecated `df.fillna(method='ffill')` with `df.ffill()`, and removed the unused `LGBMClassifier` import.
-2. **Fixed out-of-order `df` mutations:** Kept `df` indexed by `Date` intact while using dedicated copies (`df_prophet` for Prophet and `df_prices` for headline merging) so downstream cells no longer hit `KeyError: 'Date'`.
-3. **Removed brittle positional indexing:** Replaced hardcoded `df.iloc[4996, 3]` and `x = np.arange(1, 32)` in the GBM simulation with `df['Close'].iloc[-1]` and dynamic `len(prediction)` lengths; referenced `'Close'` by name in the ARIMA split.
-4. **Fixed `auto_arima` with irregular trading dates:** Passed `train.values` to `auto_arima` / `fit` to avoid `statsmodels` `ValueError: No supported index is available.` on trading-day `DatetimeIndex` gaps.
-5. **Fixed cross-validation & NLP pipeline bugs:** Loaded `train.csv`/`test.csv` before calling `create_folds` (and assigned `train = create_folds(train)`), added `.fillna('')` guards, parameterized `run_folds` so Unigram BOW, Bigram BOW, and Bigram TF-IDF match their section headings, and added `TruncatedSVD` for `GaussianNB` so sparse matrices don't raise `TypeError`.
-6. **Fixed Hyperopt search spaces:** Fixed the `'l1,'` typo and invalid `LogisticRegression` solver/penalty combinations using `l1_ratio` for `scikit-learn 1.9`, fixed `RandomForestClassifier` integer `max_depth` / `'sqrt'` `max_features` / non-zero `min_samples_*` bounds, and capped trial counts so tuning completes reliably.
-7. **Location-independent data paths:** Added `ROOT_DIR`, `RAW_DIR`, and `PROCESSED_DIR` path resolution in cell 0 so the notebook resolves `data/raw/` and `data/processed/` whether launched from `notebooks/` or the project root.
